@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Okuma Listem</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- form oluştur kitap yazar ve kategori olsun kategori dropdown ve required olacak kategorileri item yaz ve buton oluştur gönder -->
+    <div class="container">
+      <h1>Okuma Listem</h1>
+
+      <form id="okumaForm" autocomplete="off">
+        <div class="input-area">
+          <input type="text" id="kitapAdi" placeholder="Kitap Adı" required />
+          <input type="text" id="yazarAdi" placeholder="Yazar Adı" required />
+          <div class="kategori-dropdown">
+            <button type="button" id="kategoriBtn">
+              <span id="kategoriSecili">Seçiniz</span> ▼
+            </button>
+            <div id="kategoriListesi" class="kategori-listesi">
+              <div class="kategori-item">Roman</div>
+              <div class="kategori-item">Şiir</div>
+              <div class="kategori-item">Hikaye</div>
+              <div class="kategori-item">Deneme</div>
+              <div class="kategori-item">Biyografi</div>
+              <div class="kategori-item">Araştırma</div>
+              <div class="kategori-item">Bilim</div>
+              <div class="kategori-item">Felsefe</div>
+              <div class="kategori-item">Klasik</div>
+              <div class="kategori-item">Çocuk</div>
+              <div class="kategori-item">Polisiye</div>
+              <div class="kategori-item">Fantastik</div>
+              <div class="kategori-item">Tarih</div>
+              <div class="kategori-item">Psikoloji</div>
+              <div class="kategori-item">Kişisel Gelişim</div>
+            </div>
+          </div>
+          <button type="submit" id="ekleBtn">+</button>
+        </div>
+      </form>
+      <!-- tablo oluştur kitap yazar türü ve sil olcak -->
+      <table id="okumaTablosu">
+        <thead>
+          <tr>
+            <th>Kitap Adı</th>
+            <th>Yazar Adı</th>
+            <th>Kategori</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Kitaplar buraya eklenie -->
+        </tbody>
+      </table>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

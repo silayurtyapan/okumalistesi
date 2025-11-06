@@ -1,0 +1,201 @@
+/* boşluğu yok  et tam ekran olsun arka plan renk seç yazı stili yap yazı rnegi */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  min-height: 100vh;
+  padding: 60px 20px;
+}
+/*ilgiliğ kısma geç ve arka plan rengi yap içerik etrafında boşluk olsun köşeleri yuvarlak  */
+.container {
+  background: #fff0f6;
+  padding: 32px 28px 32px 28px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 0 24px rgba(255, 105, 180, 0.2);
+}
+/*başlık için özellik yaz stilli olsun  */
+h1 {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #d72660;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  font-style: italic;
+}
+/*form girişi 4 sütun kutu arası boşluk ve hizala */
+.input-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr 140px 90px;
+  gap: 10px;
+  margin-bottom: 26px;
+  align-items: stretch;
+}
+
+/*kutular eşit olsun ve büyüyemez ollsun yazı taşmasın  */
+.input-area > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/*kutuları düzenle yuvarlak olsun renkerlini seç  */
+#kitapAdi,
+#yazarAdi {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  background: #ffe0ec;
+  color: #d72660;
+}
+/*focusla tıkladığıdna */
+#kitapAdi:focus,
+#yazarAdi:focus {
+  outline: 2px solid #d72660;
+}
+/*kategoriler için kutucuğu ve butona özellik ekle */
+.kategori-dropdown {
+  position: relative;
+  min-width: 120px;
+  flex: 0 0 130px;
+  align-self: stretch;
+}
+
+#kategoriBtn {
+  width: 100%;
+  height: 48px;
+  padding: 10px 16px;
+  background: #ffe0ec;
+  color: #d72660;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+/*kategoriler butonla açılır orayı da görselle */
+.kategori-listesi {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: #ffe0ec;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+  max-height: 200px;
+  overflow-y: auto;
+  min-width: 140px;
+  z-index: 10;
+}
+/*js ekle ki görünsün */
+.kategori-listesi.acik {
+  display: block;
+}
+/* türlerin görünümünü yap */
+.kategori-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  color: #d72660;
+  transition: background 0.2s, color 0.2s;
+}
+/*üstüne gelince hoverla */
+.kategori-item:hover {
+  background: #d72660;
+  color: #fff;
+}
+/*ekle butonu özelle ve hoverla */
+#ekleBtn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: #d72660;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  flex: 0 0 48px;
+  align-self: stretch;
+}
+#ekleBtn:hover {
+  background: #a91d43;
+}
+/*tabloyu ve içindekileri görselle */
+#okumaTablosu {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+  background: #ffe0ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#okumaTablosu th,
+#okumaTablosu td {
+  padding: 12px 10px;
+  text-align: left;
+}
+#okumaTablosu th {
+  background: #ffb6c1;
+  color: #d72660;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+#okumaTablosu tr:not(:last-child) {
+  border-bottom: 1px solid #ffb6c1;
+}
+#okumaTablosu td {
+  color: #d72660;
+  font-size: 1rem;
+}
+/*sil butonlarını düznele hoverla */
+#okumaTablosu .silBtn {
+  background: transparent;
+  color: #d72660;
+  border: 1px solid #d72660;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 12px;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+#okumaTablosu .silBtn:hover {
+  color: #fff;
+  background: #d72660;
+}
+/*mobil görüntüyü uyarla */
+@media (max-width: 700px) {
+  .input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .input-area > * {
+    flex: unset;
+    min-width: unset;
+  }
+  .kategori-dropdown,
+  #ekleBtn {
+    width: 100%;
+  }
+  #okumaTablosu th,
+  #okumaTablosu td {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+}
